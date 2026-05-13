@@ -17,7 +17,6 @@ NAV / FINN ──► JobData ──► JobPipe ──► JobDesk ──► JobSa
 | [**JobPipe**](https://github.com/jobsane/JobPipe) | Triage pipeline — embedding cull, LLM scoring, per-user calibration | MIT |
 | [**JobDesk**](https://github.com/jobsane/JobDesk) | Next.js dashboard — only the decisions that need you | MIT |
 | [**JobSane**](https://github.com/jobsane/JobSane) | CrewAI authoring crew — CV patches + cover letters via Reactive Resume MCP | MIT |
-| [**JobpipeData**](https://github.com/jobsane/JobpipeData) | Specs, contracts, roadmap | MIT |
 
 ## Quick start
 
