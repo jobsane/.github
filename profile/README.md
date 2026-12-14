@@ -1,39 +1,26 @@
 # JobSane
 
-> **Stay sane in the job hunt.**
-> An open-source stack that filters the noise, drafts the paperwork,
-> and leaves you only the decisions worth making.
+**Job hunting without the noise.**
 
-## The stack
+JobSane pulls job listings from public feeds (NAV and FINN in Norway first),
+ranks them against your profile, and helps you write a CV and cover letter
+in your own voice. You only make the decisions that need you.
 
+```mermaid
+flowchart LR
+    F[Job feeds<br/>NAV and FINN] --> T[Triage<br/>rules and scores in code]
+    P[Your profile<br/>and writing rules] --> T
+    T --> S[Shortlist<br/>you decide]
+    S --> W[CV and cover letter<br/>in your own voice]
+    P --> W
+    W --> R[Reactive Resume<br/>edit and render]
+    R --> K[Tracking<br/>status from your inbox]
+    A[Your AI assistant via MCP<br/>or built-in agents] -.-> T
+    A -.-> W
 ```
-NAV / FINN ──► JobData ──► JobPipe ──► JobDesk ──► JobSane ──► Reactive Resume
-              (substrate)  (triage)   (desk)     (authoring)   (rendering)
-```
 
-| Repo | Role | License |
-|---|---|---|
-| [**JobData**](https://github.com/jobsane/JobData) | Supabase schema + intake edge functions | MIT |
-| [**JobPipe**](https://github.com/jobsane/JobPipe) | Triage pipeline — embedding cull, LLM scoring, per-user calibration | MIT |
-| [**JobDesk**](https://github.com/jobsane/JobDesk) | Next.js dashboard — only the decisions that need you | MIT |
-| [**JobSane**](https://github.com/jobsane/JobSane) | CrewAI authoring crew — CV patches + cover letters via Reactive Resume MCP | MIT |
+- **JobSane Cloud:** hosted service at jobsane.com. Coming soon.
+- **JobSane self-hosted:** run it yourself in one container, with a ready
+  database that the job feed streams into. In planning.
 
-## Quick start
-
-The whole stack runs on your laptop. You need: Docker, a Supabase
-project (free tier works), a [Reactive Resume](https://github.com/AmruthPillai/Reactive-Resume)
-instance, and an OpenAI or Anthropic API key.
-
-Start with [JobData/OSS_STACK.md](https://github.com/jobsane/JobData/blob/main/OSS_STACK.md)
-for the full setup.
-
-## Designed for
-
-- **One tinkerer at a time** — single-user setup, runs locally
-- **Norwegian job feeds first** (NAV + FINN), pluggable for other markets
-- **Hosting-agnostic** — Docker everywhere, no vendor lock-in
-- **BYOK** — bring your own LLM key
-
-## License
-
-All five repos MIT. Build whatever you want on top.
+Want to follow along? Watch this organization.
